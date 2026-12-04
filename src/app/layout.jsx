@@ -1,4 +1,4 @@
-import { Plus_Jakarta_Sans, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Plus_Jakarta_Sans, Noto_Nastaliq_Urdu, Cairo } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import Header from "@/components/layout/Header";
@@ -18,6 +18,13 @@ const nastaliq = Noto_Nastaliq_Urdu({
   display: "swap",
 });
 
+const cairo = Cairo({
+  subsets: ["arabic"],
+  weight: ["600", "800"],
+  variable: "--font-cairo",
+  display: "swap",
+});
+
 export const metadata = {
   title: "Cornerstone Language & Translation Centre",
   description:
@@ -29,7 +36,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${nastaliq.variable}`}
+      className={`${jakarta.variable} ${nastaliq.variable} ${cairo.variable}`}
     >
       <body>
         <ThemeProvider>

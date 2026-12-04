@@ -54,6 +54,7 @@
   --color-navy: #14275A;
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
   --font-urdu: var(--font-nastaliq), serif;
+    --font-arabic: var(--font-cairo), sans-serif;
 }
 
 @layer base {
@@ -104,4 +105,33 @@
 @layer components {
   .label { @apply mb-1.5 block text-sm font-bold text-hd; }
   .field { @apply min-h-12 w-full rounded-[14px] border-[1.5px] border-line bg-card px-4 py-3 text-ink outline-none transition focus:border-brand; }
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .caret { animation: none; }
+}
+
+/* Hero: navy panel fading into the photo (from the reference design) */
+.hero-navy {
+  background: linear-gradient(
+    0deg,
+    #0a1a44 0%,
+    #0a1a44 40%,
+    rgba(10, 26, 68, 0.75) 60%,
+    rgba(10, 26, 68, 0.1) 100%
+  );
+}
+@media (min-width: 1024px) {
+  .hero-navy {
+    background: linear-gradient(
+      90deg,
+      #0a1a44 0%,
+      rgba(10, 26, 68, 0.94) 28%,
+      rgba(10, 26, 68, 0.7) 45%,
+      rgba(10, 26, 68, 0.2) 68%,
+      transparent 100%
+    );
+  }
 }

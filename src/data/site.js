@@ -23,3 +23,4 @@ export const navLinks = [
   { label: "Prices", href: "/prices" },
   { label: "Gallery", href: "/gallery" },
 ];
+
