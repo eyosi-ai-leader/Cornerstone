@@ -12,7 +12,7 @@ export default function ReviewsPreview() {
           <ReviewsRail reviews={reviews} />
         </div>
         <div className="mt-5">
-          <Button href="/services#reviews" variant="outline">Read all reviews</Button>
+          <Button href="/methods#reviews" variant="outline">Read all reviews</Button>
         </div>
       </div>
     </section>
