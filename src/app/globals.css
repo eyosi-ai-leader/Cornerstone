@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
+/* makes the dark: prefix follow the theme button */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- LIGHT (default) ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #FFFDFA;
+  --ink: #1B2340;
+  --hd: #14275A;
+  --mut: #4A5373;
+  --card: #FFFFFF;
+  --line: #EAE2D6;
+  --cream: #F8F1E7;
+  --accent: #A3112B;
+  --tint: #FBE9EC;
+  --ph1: #F3E9DB;
+  --ph2: #EFE3D2;
+  --phb: #BFA987;
+  --pht: #6B5A42;
 }
 
+/* ---------- DARK ---------- */
+[data-theme="dark"] {
+  --bg: #0F1530;
+  --ink: #EEF0F8;
+  --hd: #FFFFFF;
+  --mut: #B4BCD6;
+  --card: #1A2147;
+  --line: #2C3560;
+  --cream: #151C3C;
+  --accent: #FF8CA0;
+  --tint: #3A1A2C;
+  --ph1: #1E2650;
+  --ph2: #222B58;
+  --phb: #4A5688;
+  --pht: #B4BCD6;
+}
+
+/* ---------- Tailwind color + font names ---------- */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-hd: var(--hd);
+  --color-mut: var(--mut);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-cream: var(--cream);
+  --color-accent: var(--accent);
+  --color-tint: var(--tint);
+  --color-brand: #A3112B;
+  --color-brand-dark: #7A0C20;
+  --color-gold: #E6A91A;
+  --color-navy: #14275A;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-urdu: var(--font-nastaliq), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply bg-bg text-ink font-sans leading-relaxed antialiased; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { @apply text-hd; }
+}
+
+/* ---------- Shared pieces used on every page ---------- */
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1200px] px-5 md:px-7; }
+  .section { @apply py-14 md:py-20; }
+  .eyebrow { @apply mb-3 inline-block text-[13px] font-bold uppercase tracking-[.12em] text-accent; }
+  .lead { @apply mb-7 max-w-[620px] text-lg text-mut md:text-[19px]; }
+
+  .btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-transparent px-6 text-[15px] font-bold transition duration-200; }
+  .btn-red { @apply bg-brand text-white hover:bg-brand-dark; }
+  .btn-outline { @apply border-hd text-hd hover:bg-hd hover:text-bg; }
+  .btn-gold { @apply bg-gold text-navy hover:brightness-110; }
+  .btn-lg { @apply min-h-14 px-8 text-base; }
+
+  .card { @apply rounded-[22px] border border-line bg-card p-6; }
+  .chip { @apply rounded-full border border-line bg-card px-4 py-2 text-sm font-semibold text-hd; }
+}
+
+/* Gold "Get a free quote" button glow */
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 8px 22px rgba(230,169,26,.45), 0 0 0 0 rgba(230,169,26,.55); }
+  70%  { box-shadow: 0 8px 22px rgba(230,169,26,.45), 0 0 0 14px rgba(230,169,26,0); }
+  100% { box-shadow: 0 8px 22px rgba(230,169,26,.45), 0 0 0 0 rgba(230,169,26,0); }
+}
+.cta-pulse { animation: pulse-ring 2.4s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .cta-pulse { animation: none; }
+}
+
+@layer components {
+  .section-title { @apply mb-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-[1.15] tracking-tight; }
+  .photo-ph {
+    background: repeating-linear-gradient(135deg, var(--ph1) 0 14px, var(--ph2) 14px 28px);
+    border: 2px dashed var(--phb);
+    color: var(--pht);
   }
+  .bubble { @apply rounded-[22px] bg-card px-[22px] py-4 font-extrabold shadow-[0_18px_40px_rgba(20,39,90,.22)]; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .label { @apply mb-1.5 block text-sm font-bold text-hd; }
+  .field { @apply min-h-12 w-full rounded-[14px] border-[1.5px] border-line bg-card px-4 py-3 text-ink outline-none transition focus:border-brand; }
 }
