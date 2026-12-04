@@ -1,9 +1,12 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { phases } from "@/data/phases";
 import { cn } from "@/lib/utils";
 import Button from "@/components/ui/Button";
+
+const hours = ["100 hours", "150 hours", "250 hours", "500 hours", "500 hours", "Lifelong"];
 
 export default function PhaseExplorer() {
   const [i, setI] = useState(0);
@@ -58,30 +61,39 @@ export default function PhaseExplorer() {
 
         {/* phase details */}
         <div aria-live="polite">
-          <div key={i} className="card fade-in p-7 md:p-9">
-            <span className="eyebrow">
-              Phase {i + 1} of {phases.length}
-            </span>
-            <h3 className="mb-3 text-[28px] font-extrabold md:text-[32px]">{phase.title}</h3>
-            <p className="mb-4 text-lg text-mut">{phase.text}</p>
-            <p className="mb-6 font-bold text-hd">Outcome: {phase.outcome}</p>
-            <div className="flex flex-wrap gap-3">
-              <Button
-                variant="outline"
-                disabled={i === 0}
-                onClick={() => setI(i - 1)}
-                className="disabled:pointer-events-none disabled:opacity-40"
-              >
-                <ArrowLeft className="h-[18px] w-[18px]" /> Previous
-              </Button>
-              <Button
-                disabled={i === last}
-                onClick={() => setI(i + 1)}
-                className="disabled:pointer-events-none disabled:opacity-40"
-              >
-                Next phase <ArrowRight className="h-[18px] w-[18px]" />
-              </Button>
+          <div key={i} className="card fade-in grid gap-6 p-7 md:grid-cols-[1fr_200px] md:p-9">
+            <div>
+              <span className="eyebrow">
+                Phase {i + 1} of {phases.length} · {hours[i]}
+              </span>
+              <h3 className="mb-3 text-[28px] font-extrabold md:text-[32px]">{phase.title}</h3>
+              <p className="mb-4 text-lg text-mut">{phase.text}</p>
+              <p className="mb-6 font-bold text-hd">Outcome: {phase.outcome}</p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  variant="outline"
+                  disabled={i === 0}
+                  onClick={() => setI(i - 1)}
+                  className="disabled:pointer-events-none disabled:opacity-40"
+                >
+                  <ArrowLeft className="h-[18px] w-[18px]" /> Previous
+                </Button>
+                <Button
+                  disabled={i === last}
+                  onClick={() => setI(i + 1)}
+                  className="disabled:pointer-events-none disabled:opacity-40"
+                >
+                  Next phase <ArrowRight className="h-[18px] w-[18px]" />
+                </Button>
+              </div>
             </div>
+            <Image
+              src={`/images/methods/phases/phase-${i + 1}.jpg`}
+              alt={`Phase ${i + 1} book cover: ${phase.title}`}
+              width={400}
+              height={560}
+              className="mx-auto h-auto w-full max-w-[200px] self-start rounded-xl border border-line shadow-md"
+            />
           </div>
         </div>
       </div>
