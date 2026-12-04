@@ -4,7 +4,7 @@ export const siteConfig = {
   tagline: "Urdu lessons & translation",
     logo: {
     light: "/images/logo_1.png", // later: "/images/logo-light.png" if you make a black-text version
-    dark: "/images/logo_Dark.png", // later: "/images/logo-dark.png" if you make a white-text version
+    dark: "/images/logo_2.png", // later: "/images/logo-dark.png" if you make a white-text version
   },
   founded: 2013,
   cities: ["Lahore", "Karachi", "Islamabad"],
