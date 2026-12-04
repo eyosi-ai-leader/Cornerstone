@@ -1,5 +1,6 @@
-import RequestForm from "./RequestForm";
+import ContactForm from "@/components/contact/ContactForm";
 import { siteConfig } from "@/data/site";
+import { documentTypes } from "@/data/translation";
 
 export default function TranslationRequest() {
   return (
@@ -16,7 +17,13 @@ export default function TranslationRequest() {
           <b className="text-hd">Email:</b> {siteConfig.contact.email}
         </p>
       </div>
-      <RequestForm />
+      <ContactForm
+        source="Translation request"
+        interestLabel="Document type"
+        interests={documentTypes}
+        messageLabel="Tell us about the text"
+        submitLabel="Request a translation quote"
+      />
     </section>
   );
 }
