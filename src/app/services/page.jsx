@@ -2,7 +2,6 @@ import { getImages } from "@/lib/images";
 import PageHeader from "@/components/ui/PageHeader";
 import ServiceRows from "@/components/services/ServiceRows";
 import HowItWorks from "@/components/services/HowItWorks";
-import ReviewsSection from "@/components/sections/ReviewsSection";
 import CtaBanner from "@/components/sections/CtaBanner";
 
 export const metadata = {
@@ -23,7 +22,6 @@ export default function ServicesPage() {
       />
       <ServiceRows images={images} />
       <HowItWorks />
-      <ReviewsSection />
       <CtaBanner title="Not sure which service fits?" />
     </>
   );

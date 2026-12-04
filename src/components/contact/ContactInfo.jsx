@@ -44,7 +44,6 @@ export default function ContactInfo() {
         {siteConfig.cities.join(" · ")}
       </InfoCard>
 
-      <Photo src={image} label="OFFICE PHOTO" alt="Cornerstone office" className="h-[220px]" rounded="rounded-[22px]" />
     </div>
   );
 }

@@ -9,8 +9,8 @@ export const siteConfig = {
   founded: 2013,
   cities: ["Lahore", "Karachi", "Islamabad"],
   contact: {
-    phone: "[YOUR PHONE]",
-    email: "[YOUR EMAIL]",
+    phone: "+923224817149",
+    email: "cornerstonelanguagecentre2017@gmail.com",
   },
 };
 
