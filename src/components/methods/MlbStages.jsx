@@ -6,7 +6,7 @@ export default function MlbStages() {
   return (
     <section className="section bg-cream">
       <div className="wrap">
-        <SectionHeading eyebrow="Modern Language Building" title="Three stages of books" />
+        <SectionHeading eyebrow="Murree Language School" title="Three stages of books" />
         <div className="mt-6 grid gap-5 md:grid-cols-3">
           {mlbStages.map((s) => (
             <div key={s.stage} className="rounded-[20px] border-2 border-dashed border-hd p-6">

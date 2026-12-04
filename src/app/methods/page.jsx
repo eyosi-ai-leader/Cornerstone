@@ -7,7 +7,7 @@ import ReviewCards from "@/components/methods/ReviewCards";
 export const metadata = {
   title: "Methods | Cornerstone Language & Translation Centre",
   description:
-    "The Growing Participator Approach (GPA) and Modern Language Building (MLB): how we teach Urdu.",
+    "The Growing Participator Approach (GPA) and Murree Language School (MLS): how we teach Urdu.",
 };
 
 export default function MethodsPage() {
@@ -15,8 +15,8 @@ export default function MethodsPage() {
     <>
       <PageHeader
         eyebrow="Our methods"
-        title="GPA & MLB: how you actually learn"
-        text="The Growing Participator Approach moves you from survival phrases to understanding native speakers. Modern Language Building supports it with books for every stage."
+        title="GPA & MLS: how you actually learn"
+        text="The Growing Participator Approach moves you from survival phrases to understanding native speakers. Murree Language School supports it with books for every stage."
       />
 
       <section className="section wrap text-center">
