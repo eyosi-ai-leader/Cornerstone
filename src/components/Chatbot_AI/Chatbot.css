@@ -1,0 +1,557 @@
+/* src/components/Chatbot_AI/Chatbot.css
+
+   Colors: change ONLY the block below to match the site.
+   It uses your site's tokens when they exist (--brand, --card, ...),
+   otherwise the fallback values after the comma.
+*/
+
+.cb-root {
+  --cb-brand: var(--brand, #1f5fa8);
+  --cb-brand-dark: color-mix(in srgb, var(--cb-brand) 72%, #000);
+  --cb-grad: linear-gradient(135deg, var(--cb-brand), var(--cb-brand-dark));
+  --cb-glow: color-mix(in srgb, var(--cb-brand) 35%, transparent);
+
+  --cb-card: var(--card, #ffffff);
+  --cb-soft: var(--bg2, #f3f6fa);
+  --cb-text: var(--text, #1c2430);
+  --cb-muted: var(--muted, #6b7685);
+  --cb-line: var(--line, #e1e6ed);
+
+  --cb-right: 22px;
+  --cb-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+
+  position: relative;
+  z-index: 80;
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.cb-root svg {
+  display: block;
+}
+
+/* ---------- toggler button ---------- */
+
+.cb-toggler {
+  position: fixed;
+  right: var(--cb-right);
+  bottom: var(--cb-bottom);
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--cb-grad);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 12px 28px var(--cb-glow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cb-toggler:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px var(--cb-glow);
+}
+
+.cb-toggler:active {
+  transform: scale(0.94);
+}
+
+.cb-toggler svg {
+  grid-area: 1 / 1;
+  width: 26px;
+  height: 26px;
+  fill: #fff;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.cb-ico-close {
+  opacity: 0;
+  transform: scale(0.6) rotate(-45deg);
+}
+
+.cb-open .cb-ico-chat {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.cb-open .cb-ico-close {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- popup ---------- */
+
+.cb-popup {
+  position: fixed;
+  right: var(--cb-right);
+  bottom: calc(var(--cb-bottom) + 74px);
+  width: min(390px, calc(100vw - (var(--cb-right) * 2)));
+  height: min(580px, calc(100dvh - var(--cb-bottom) - 74px - 24px));
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: var(--cb-card);
+  color: var(--cb-text);
+  border: 1px solid var(--cb-line);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(16px) scale(0.94);
+  transform-origin: bottom right;
+  transition: opacity 0.25s ease, visibility 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cb-open .cb-popup {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* ---------- header ---------- */
+
+.cb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--cb-grad);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.cb-header-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cb-header .cb-avatar {
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+  fill: var(--cb-brand);
+  flex-shrink: 0;
+}
+
+.cb-title {
+  margin: 0;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cb-close {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cb-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.cb-close svg {
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+}
+
+/* ---------- messages ---------- */
+
+.cb-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 16px 12px;
+  background: var(--cb-soft);
+  scrollbar-width: thin;
+  scrollbar-color: var(--cb-line) transparent;
+}
+
+.cb-message {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  width: 100%;
+}
+
+.cb-user {
+  justify-content: flex-end;
+}
+
+.cb-body .cb-avatar {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 12px;
+  background: var(--cb-grad);
+  fill: #fff;
+  flex-shrink: 0;
+}
+
+.cb-text {
+  margin: 0;
+  max-width: 78%;
+  padding: 11px 15px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  animation: cb-in 0.22s ease;
+}
+
+.cb-bot .cb-text {
+  background: var(--cb-card);
+  color: var(--cb-text);
+  border: 1px solid var(--cb-line);
+  border-radius: 18px 18px 18px 6px;
+}
+
+.cb-user .cb-text {
+  background: var(--cb-grad);
+  color: #fff;
+  border-radius: 18px 18px 6px 18px;
+}
+
+.cb-bot .cb-text.cb-error {
+  color: #b3261e;
+  border-color: #f0b8b4;
+}
+
+@keyframes cb-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* typing dots */
+
+.cb-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 15px 16px;
+}
+
+.cb-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cb-muted);
+  animation: cb-dot 1.2s infinite ease-in-out;
+}
+
+.cb-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.cb-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes cb-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------- footer / input ---------- */
+
+.cb-footer {
+  padding: 12px 14px 14px;
+  background: var(--cb-card);
+  border-top: 1px solid var(--cb-line);
+  flex-shrink: 0;
+}
+
+.cb-form {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  background: var(--cb-soft);
+  border: 1px solid var(--cb-line);
+  border-radius: 9999px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cb-form:focus-within {
+  border-color: var(--cb-brand);
+  box-shadow: 0 0 0 4px var(--cb-glow);
+}
+
+.cb-input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 18px;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent;
+  color: var(--cb-text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.cb-input::placeholder {
+  color: var(--cb-muted);
+}
+
+.cb-send {
+  width: 38px;
+  height: 38px;
+  margin-right: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--cb-grad);
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.cb-send svg {
+  width: 20px;
+  height: 20px;
+  fill: #fff;
+}
+
+.cb-send:hover:not(:disabled) {
+  transform: scale(1.06);
+}
+
+.cb-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- focus + phones + reduced motion ---------- */
+
+.cb-toggler:focus-visible,
+.cb-close:focus-visible,
+.cb-send:focus-visible {
+  outline: 3px solid var(--cb-brand);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .cb-root {
+    --cb-right: 16px;
+    --cb-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cb-toggler {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+/* on phones the chat opens full screen */
+@media (max-width: 520px) {
+  .cb-popup {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    transform-origin: bottom center;
+  }
+
+  .cb-header {
+    padding-top: calc(12px + env(safe-area-inset-top, 0px));
+  }
+
+  .cb-footer {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cb-text {
+    max-width: 84%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-root * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ADD THIS AT THE VERY BOTTOM of src/components/Chatbot_AI/Chatbot.css */
+
+/* ---------- header buttons (New chat + close) ---------- */
+
+.cb-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cb-new {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.cb-new:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.cb-new:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cb-new svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+}
+
+.cb-new:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- PDF attach button, chip, notice ---------- */
+
+.cb-attach {
+  width: 38px;
+  height: 38px;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cb-attach svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--cb-muted);
+  transition: fill 0.2s ease;
+}
+
+.cb-attach:hover:not(:disabled) svg {
+  fill: var(--cb-brand);
+}
+
+.cb-attach:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cb-attach:focus-visible {
+  outline: 3px solid var(--cb-brand);
+  outline-offset: 2px;
+}
+
+.cb-input {
+  padding-left: 6px;
+}
+
+.cb-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin: 0 0 8px;
+  padding: 6px 8px 6px 12px;
+  background: var(--cb-soft);
+  border: 1px solid var(--cb-line);
+  border-radius: 12px;
+  color: var(--cb-text);
+  font-size: 0.82rem;
+}
+
+.cb-chip svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--cb-brand);
+  flex-shrink: 0;
+}
+
+.cb-chip-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cb-chip-x {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cb-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cb-chip-x:hover {
+  background: var(--cb-line);
+}
+
+.cb-notice {
+  margin: 0 0 8px;
+  color: var(--cb-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
