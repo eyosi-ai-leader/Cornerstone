@@ -3,7 +3,7 @@ import Button from "@/components/ui/Button";
 import { services } from "@/data/services";
 import { cn } from "@/lib/utils";
 
-export default function ServiceRows({ images = [] }) {
+export default function ServiceRows() {
   return (
     <div className="wrap">
       {services.map((s, i) => (
@@ -12,7 +12,7 @@ export default function ServiceRows({ images = [] }) {
           className="grid items-center gap-8 border-b border-line py-11 md:grid-cols-2 md:gap-12"
         >
           <Photo
-            src={images[i]}
+            src={s.image}
             label={`PHOTO: ${s.title.toLowerCase()}`}
             alt={s.title}
             className={cn("h-[260px] md:h-[280px]", i % 2 === 1 && "md:order-2")}

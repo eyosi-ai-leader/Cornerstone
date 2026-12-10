@@ -20,7 +20,7 @@ export default function ServicesPage() {
         title="Everything you need to learn, teach and translate"
         text="Six ways we help you grow in Urdu."
       />
-      <ServiceRows images={images} />
+      <ServiceRows />
       <HowItWorks />
       <CtaBanner title="Not sure which service fits?" />
     </>

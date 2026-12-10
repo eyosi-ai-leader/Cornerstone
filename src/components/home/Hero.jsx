@@ -25,9 +25,9 @@ export default function Hero({ images = [] }) {
       <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 pb-16 pt-[300px] md:px-7 lg:py-20">
         <div className="max-w-[640px]">
           <h1 className="text-[clamp(40px,5.6vw,72px)] font-extrabold leading-[1.06] tracking-tight text-white">
-            Your Words.
+            Learn the Language 
             <br />
-            Understood Everywhere.
+            and explore the Culture.
           </h1>
 
           <span className="mt-5 block h-1 w-20 rounded-full bg-gold" />
